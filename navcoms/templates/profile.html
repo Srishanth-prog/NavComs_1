@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile and settings</h1>
+<form class="card" id="profile"><p>{{ g.user.email }} ({{ g.user.role }})</p>
+  <label>Display name<input name="name" value="{{ g.user.name }}" maxlength="40" required></label><button>Save</button></form>
+<form class="card" id="password"><h2>Change password</h2>
+  <label>Current<input type="password" name="current" required></label>
+  <label>New<input type="password" name="new" minlength="8" required></label><button>Change</button></form>
+<div class="card"><h2>Privacy</h2><p>Your live position stays in your browser. It is saved only when you post an alert (rounded to about 100 m) or press SOS. Search, routing and nearby lookups send coordinates to the map services.</p></div>
+{% endblock %}
+{% block scripts %}
+<script>
+onSubmit("#profile", async v => { await api("/api/profile", "POST", v); toast("Saved"); });
+onSubmit("#password", async (v, form) => { await api("/api/password", "POST", v); form.reset(); toast("Password changed"); });
+</script>
+{% endblock %}

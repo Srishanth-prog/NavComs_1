@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin</h1>
+<section class="card"><h2>Alerts to review</h2><ul id="alert-list"></ul></section>
+<section class="card"><h2>Reported chat messages</h2><ul id="reports"></ul></section>
+<section class="card"><h2>Reset a user's password</h2>
+  <form id="reset"><label>User<select name="user">{% for u in users %}<option value="{{ u.id }}">{{ u.name }} ({{ u.email }})</option>{% endfor %}</select></label>
+  <label>Temporary password<input name="password" minlength="8" required></label><button>Reset</button></form></section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin.js"></script>{% endblock %}

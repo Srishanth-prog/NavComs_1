@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card narrow" id="auth" data-mode="{{ mode }}">
+  <h1>{{ {'login':'User login','admin':'Admin login','register':'Create account'}[mode] }}</h1>
+  {% if mode == 'register' %}<label>Name<input name="name" maxlength="40" required></label>{% endif %}
+  <label>Email<input name="email" type="email" required></label>
+  <label>Password<input name="password" type="password" minlength="8" required></label>
+  <button>{{ 'Create account' if mode == 'register' else 'Log in' }}</button>
+  {% if mode == 'login' %}<p>New here? <a href="/register">Create an account</a><br>Forgot your password? Ask the admin to reset it.</p>{% endif %}
+  <p><a href="/">Back to home</a></p>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+onSubmit("#auth", async values => {
+  const mode = $("#auth").dataset.mode;
+  const result = await api(mode === "register" ? "/api/register" : "/api/login", "POST",
+    {...values, role: mode === "admin" ? "admin" : "user"});
+  location.href = result.next;
+});
+</script>
+{% endblock %}

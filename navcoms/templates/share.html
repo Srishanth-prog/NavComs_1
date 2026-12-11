@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+{% if incident %}
+  <h1>{{ incident.name }} shared a location</h1>
+  {% if incident.is_demo_location %}<p class="warn card">This is a DEMO location, not a real one.</p>{% endif %}
+  <p>{{ incident.lat }}, {{ incident.lon }}<br>Recorded {{ incident.created_at }} (UTC). It does not update live.<br>Link expires {{ incident.share_expires_at }} (UTC).</p>
+  <a class="button" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat={{ incident.lat }}&mlon={{ incident.lon }}#map=17/{{ incident.lat }}/{{ incident.lon }}">Open in map</a>
+{% else %}<h1>This link has expired or was stopped.</h1>{% endif %}
+</div>
+{% endblock %}

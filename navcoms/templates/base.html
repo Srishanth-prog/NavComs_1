@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ session.csrf }}">
+  <title>NavComs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="{{ 'app' if g.user and page }}">
+  {% if g.user and page %}
+  <nav>
+    <strong>NavComs</strong>
+    {% for path, label in [('dashboard','Map'),('alerts','Alerts'),('sos','SOS'),('notifications','Inbox'),('profile','Profile')] %}
+      <a href="/{{ path }}" class="{{ 'on' if page == path }} {{ 'danger-link' if path == 'sos' }}">{{ label }}{% if path == 'notifications' %} <span id="unread" class="badge" hidden></span>{% endif %}</a>
+    {% endfor %}
+    {% if g.user.role == 'admin' %}<a href="/admin" class="{{ 'on' if page == 'admin' }}">Admin</a>{% endif %}
+    <a href="/logout">Log out</a>
+  </nav>
+  {% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <div id="toast" role="status" hidden></div>
+  <script src="/static/js/common.js"></script>
+  {% if g.user and page %}
+  <button id="chat-toggle" aria-label="Open chat">💬<span id="chat-count" class="badge" hidden></span></button>
+  <section id="chat" hidden aria-label="Community chat">
+    <header><select id="chat-room" aria-label="Chat room"></select>
+      <button id="chat-leave" class="small">Leave</button><button id="chat-close" class="small" aria-label="Close chat">✕</button></header>
+    <ul id="chat-list"></ul>
+    <form id="chat-form"><input id="chat-input" maxlength="500" placeholder="Message travellers" autocomplete="off" required><button>Send</button></form>
+  </section>
+  <script src="/static/js/chat.js"></script>
+  {% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

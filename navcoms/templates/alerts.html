@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Alerts</h1>
+<p class="row"><select id="filter"><option value="">All categories</option>{% for code, label in codes.items() %}<option value="{{ code }}">{{ code }} {{ label }}</option>{% endfor %}</select>
+<label class="inline"><input type="checkbox" id="history"> Show history</label>
+<label class="inline"><input type="checkbox" id="near"> Within 25 km of me</label></p>
+<p class="hint">"Reported" alerts are not confirmed. Only the admin can verify them.</p>
+<ul id="alert-list"></ul>
+{% endblock %}
+{% block scripts %}<script src="/static/js/geo.js"></script><script src="/static/js/alerts.js"></script>{% endblock %}

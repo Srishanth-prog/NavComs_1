@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Notifications</h1>
+<button id="read" class="small">Mark all as read</button>
+<ul id="notes"></ul>
+{% endblock %}
+{% block scripts %}
+<script>
+async function load() {
+  const notes = await api("/api/notifications");
+  fill($("#notes"), notes, n => el("li", {class: n.is_read ? "" : "new"},
+    el("a", {href: n.link}, n.text), el("small", {}, when(n.created_at))), "No notifications yet.");
+}
+$("#read").onclick = action(async () => { await api("/api/notifications/read", "POST", {}); await load(); });
+load(); setInterval(load, 5000);
+</script>
+{% endblock %}

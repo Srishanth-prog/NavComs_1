@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dash">
+  <aside>
+    <p>Welcome, <b>{{ g.user.name }}</b></p>
+    <section class="card">
+      <h2>Your location</h2>
+      <p id="gps-status">Waiting for permission…</p>
+      <button id="recenter" class="small">Recenter</button>
+      <button id="demo" class="small plain">Use demo location</button>
+    </section>
+    <section class="card">
+      <h2>Route</h2>
+      <form id="start-form" class="row"><input name="q" placeholder="Start (blank = my GPS)"><button class="small">Find</button></form>
+      <form id="end-form" class="row"><input name="q" placeholder="Destination" required><button class="small">Find</button></form>
+      <ul id="results"></ul>
+      <p class="hint">Or click the map to set the destination.</p>
+      <p id="route-info"></p>
+      <ul id="route-options"></ul>
+      <button id="route-go" class="small">Calculate route</button>
+      <button id="route-clear" class="small plain">Clear</button>
+      <button id="route-chat" class="small plain" hidden>Join route chat</button>
+    </section>
+    <section class="card">
+      <h2>Quick alert</h2>
+      <input id="alert-note" maxlength="200" placeholder="Details (optional)">
+      <div class="grid">{% for code, label in codes.items() %}<button class="code" data-code="{{ code }}"><b>{{ code }}</b>{{ label }}</button>{% endfor %}</div>
+      <p class="hint" id="alert-hint">Press a code, then click the map where it happened.</p>
+      <button id="alert-cancel" class="small plain" hidden>Cancel alert</button>
+    </section>
+    <section class="card">
+      <h2>Nearby services</h2>
+      <div class="chips">{% for c in ['hospital','clinic','police','pharmacy','restaurant','hotel','fuel'] %}<button class="small plain" data-category="{{ c }}">{{ 'petrol' if c == 'fuel' else c }}</button>{% endfor %}</div>
+      <label class="inline"><input type="checkbox" id="along"> Search along my route</label>
+      <ul id="places"></ul>
+    </section>
+    <section class="card"><h2>Active alerts</h2><ul id="dash-alerts"></ul></section>
+  </aside>
+  <div id="map"></div>
+</div>
+<a class="sos-float" href="/sos">SOS</a>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/js/geo.js"></script>
+<script src="/static/js/map.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

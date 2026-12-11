@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Emergency SOS</h1>
+<div class="card warn">NavComs does <b>not</b> contact the police or emergency services. In a real emergency in India, call 112.
+  <p><a class="button danger" href="tel:112">Call 112</a></p></div>
+<section class="card">
+  <p id="gps-status">Getting your location…</p>
+  <button id="demo" class="small plain">Use demo location</button>
+  <p><button id="sos" class="sos-big">SOS</button></p>
+</section>
+<section class="card"><h2>Your SOS history</h2><ul id="incidents"></ul></section>
+<section class="card"><h2>Police stations nearby</h2><button id="police" class="small">Find police stations</button><ul id="stations"></ul></section>
+<section class="card"><h2>Emergency contacts</h2>
+  <ul id="contacts"></ul>
+  <form id="contact-form"><input type="hidden" name="id">
+    <label>Name<input name="name" maxlength="40" required></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Phone (optional)<input name="phone" maxlength="20"></label>
+    <button>Save contact</button></form></section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/geo.js"></script><script src="/static/js/sos.js"></script>{% endblock %}
